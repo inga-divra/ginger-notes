@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ginger Notes</title>
+</head>
+
+<body>
+    <h1>🐈 Ginger Notes</h1>
+    <h2>My notes</h2>
+
+    {% for note in notes %}
+    <h3>{{ note.title }}</h3>
+    <p>{{ note.content }}</p>
+    {% empty %}
+    <p>No notes yet.</p>
+    {% endfor %}
+</body>
+
+</html>
