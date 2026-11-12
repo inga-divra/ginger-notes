@@ -9,6 +9,13 @@
 <body>
     <h1>🐈 Ginger Notes</h1>
 
+    <p>Logged in as: {{ user.username }}</p>
+
+    <form action="{% url 'logout' %}" method="POST">
+        {% csrf_token %}
+        <button type="submit">Log out</button>
+    </form>
+
     <h2>Add a note</h2>
 
     <form action="{% url 'add_note' %}" method="POST">
