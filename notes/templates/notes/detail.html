@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ note.title }} - Ginger Notes</title>
+</head>
+
+<body>
+    <h1>🐈 Ginger Notes</h1>
+
+    <p>Logged in as: {{ user.username }}</p>
+
+    <h2>{{ note.title }}</h2>
+    <p>{{ note.content }}</p>
+
+    <p><a href="{% url 'home' %}">Back to my notes</a></p>
+</body>
+
+</html>

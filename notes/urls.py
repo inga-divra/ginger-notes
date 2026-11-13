@@ -16,4 +16,5 @@ urlpatterns = [
         auth_views.LogoutView.as_view(),
         name='logout'
     ),
+    path('note/<int:note_id>/', views.note_detail, name='note_detail'),
 ]

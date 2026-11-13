@@ -37,7 +37,9 @@
     <h2>My notes</h2>
 
     {% for note in notes %}
-    <h3>{{ note.title }}</h3>
+    <h3>
+        <a href="{% url 'note_detail' note.id %}">{{ note.title }}</a>
+    </h3>
     <p>{{ note.content }}</p>
     {% empty %}
     <p>No notes yet.</p>
