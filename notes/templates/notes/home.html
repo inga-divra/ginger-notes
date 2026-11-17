@@ -8,7 +8,7 @@
 
 <body>
     <h1>🐈 Ginger Notes</h1>
-
+    <p><a href="{% url 'vault' %}">🔐 My Secret Vault</a></p>
     <p>Logged in as: {{ user.username }}</p>
 
     <form action="{% url 'logout' %}" method="POST">

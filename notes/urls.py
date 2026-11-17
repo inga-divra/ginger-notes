@@ -17,4 +17,5 @@ urlpatterns = [
         name='logout'
     ),
     path('note/<int:note_id>/', views.note_detail, name='note_detail'),
+    path('vault/', views.vault, name='vault'),
 ]

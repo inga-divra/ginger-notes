@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Secret Vault - Ginger Notes</title>
+</head>
+
+<body>
+    <h1>🐈 Ginger's Secret Vault</h1>
+    <p>Logged in as: {{ user.username }}</p>
+
+    <h2>Save a recovery code</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <p>
+            <label>Label:</label>
+            <input type="text" name="label" required>
+        </p>
+
+        <p>
+            <label>Recovery code:</label>
+            <input type="text" name="secret" required>
+        </p>
+
+        <button type="submit">Save secret</button>
+    </form>
+
+    <h2>Saved secrets</h2>
+
+    {% for entry in entries %}
+    <p>{{ entry.label }}: {{ entry.secret }}</p>
+    {% empty %}
+    <p>No secrets yet.</p>
+    {% endfor %}
+
+    <p><a href="{% url 'home' %}">Back to my notes</a></p>
+</body>
+
+</html>

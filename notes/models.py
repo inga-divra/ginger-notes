@@ -10,3 +10,12 @@ class Note(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class VaultEntry(models.Model):
+    owner = models.ForeignKey(User, on_delete=models.CASCADE)
+    label = models.CharField(max_length=100)
+    secret = models.TextField()
+
+    def __str__(self):
+        return self.label
