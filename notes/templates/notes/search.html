@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Search Notes - Ginger Notes</title>
+</head>
+
+<body>
+    <h1>🐈 Search Notes</h1>
+
+    <p>Logged in as: {{ user.username }}</p>
+
+    <form method="GET">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search by title">
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>Search results</h2>
+
+    {% for note in results %}
+    <h3>{{ note.title }}</h3>
+    <p>Owner: {{ note.owner.username }}</p>
+    <p>{{ note.content }}</p>
+    {% empty %}
+    <p>No matching notes.</p>
+    {% endfor %}
+
+    <p><a href="{% url 'home' %}">Back to my notes</a></p>
+</body>
+
+</html>

@@ -98,3 +98,27 @@ def vault(request):
     #     entry.secret = fernet.decrypt(entry.secret.encode()).decode()
 
     return render(request, 'notes/vault.html', {'entries': entries})
+
+
+# FLAW 3: Injection (OWASP A03:2021)
+# User input is inserted directly into a SQL query.
+# An attacker can manipulate the query to retrieve other users notes.
+
+@login_required
+def search_notes(request):
+    query = request.GET.get('q', '')
+
+    # VULNERABLE: User input becomes part of the SQL command.
+    sql = ('SELECT * FROM notes_note WHERE owner_id = '
+           + str(request.user.id)
+           + " AND title LIKE '%" + query + "%'")
+    results = Note.objects.raw(sql)
+
+    # FIX: Use a parameterized SQL query.
+    # sql = 'SELECT * FROM notes_note WHERE owner_id = %s AND title LIKE %s'
+    # results = Note.objects.raw(sql, [request.user.id, '%' + query + '%'])
+
+    return render(request, 'notes/search.html', {
+        'results': results,
+        'query': query
+    })
