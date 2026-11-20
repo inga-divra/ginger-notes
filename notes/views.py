@@ -8,7 +8,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 import os
 from cryptography.fernet import Fernet
 from dotenv import load_dotenv
-
+from django.contrib.auth import authenticate
 load_dotenv()
 # FIX for FLAW 2: Initialize Fernet using a key stored outside the database.
 # fernet = Fernet(os.environ['VAULT_KEY'].encode())
@@ -122,3 +122,29 @@ def search_notes(request):
         'results': results,
         'query': query
     })
+
+# FLAW 4: Identification and Authentication Failures (OWASP A07:2021)
+# The application allows users to log in without verifying their password.
+# An attacker can access another user's account by knowing their username.
+
+
+def login_view(request):
+    error = ''
+
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        # VULNERABLE: Finds the user without checking the password.
+        user = User.objects.filter(username=username).first()
+
+        # FIX: Verify the username and password using Django authentication.
+        # user = authenticate(request, username=username, password=password)
+
+        if user is not None:
+            login(request, user)
+            return redirect('home')
+
+        error = 'Invalid username or password'
+
+    return render(request, 'notes/login.html', {'error': error})
