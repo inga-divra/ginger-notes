@@ -1,4 +1,6 @@
 
+import logging
+
 from .models import Note, VaultEntry
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.decorators import login_required
@@ -12,6 +14,9 @@ from django.contrib.auth import authenticate
 load_dotenv()
 # FIX for FLAW 2: Initialize Fernet using a key stored outside the database.
 # fernet = Fernet(os.environ['VAULT_KEY'].encode())
+
+# For FLAW 5
+logger = logging.getLogger('django.security')
 
 
 def register(request):
@@ -144,6 +149,14 @@ def login_view(request):
         if user is not None:
             login(request, user)
             return redirect('home')
+
+        # FLAW 5: Security Logging and Monitoring Failures (OWASP A09:2021)
+        # Failed login attempts are not saved in the security log.
+        # The administrator cannot see suspicious login attempts.
+        # VULNERABLE: Failed login attempts are not logged.
+
+        # FIX: Log failed login attempts without saving passwords.
+        # logger.warning('Failed login attempt for username: %s', username)
 
         error = 'Invalid username or password'
 
