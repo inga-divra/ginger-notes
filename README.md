@@ -15,9 +15,13 @@ The app was created for Introduction to Cyber Security course 2026 at the Univer
 The flaws are active in code, and their fixes are included as comments.
 
 Installation instructions:
+
 Install python packages: python -m pip install -r requirements.txt
+
 Create DB: python manage.py migrate
+
 Start the server: python manage.py runserver
+
 Open http://127.0.0.1:8000/  in browser and register a test account.
 
 
